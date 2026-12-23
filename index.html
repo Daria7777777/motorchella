@@ -1,431 +1,87 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MOTORCHELLA · Музыка моторов 2027</title>
+  <title>MOTORCHELLA · The Sound of Engines 2027</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ----- ЯРКАЯ ПАСТЕЛЬНАЯ ПАЛИТРА ----- */
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap');
     :root {
-      --bg-base: #FCF9F5; 
-      --text-main: #1A1816; 
-      --text-muted: #6B6662;
-      
-      --pastel-pink: #FFC4D9;
-      --pastel-orange: #FFD1A9;
-      --pastel-yellow: #FFF5B8;
-      --pastel-mint: #B8E6C8;
-      --pastel-lavender: #D8C4FF;
-      
-      --accent-coral: #FF5E5B;
-      --accent-teal: #2A9D8F;
-      
-      --font-heading: 'Bebas Neue', sans-serif;
-      --font-meta: 'Space Grotesk', monospace;
-      --font-body: 'Inter', sans-serif;
+      --sunset-orange:#F4A340; --desert-yellow:#F4D65E; --festival-pink:#E77C8D;
+      --dusty-mint:#83A6A0; --asphalt-black:#25272A; --warm-sand:#F3EBDD;
+      --paper:#FBF7F0; --ink:var(--asphalt-black); --muted:#6D6962;
+      --font-display:'Anton',Impact,sans-serif; --font-body:'Manrope',Arial,sans-serif;
+      --font-meta:var(--font-body); --accent-coral:var(--festival-pink); --accent-teal:var(--dusty-mint); --text-main:var(--asphalt-black); --text-muted:var(--muted);
+      --line:rgba(37,39,42,.16); --shadow:0 18px 45px rgba(37,39,42,.09);
     }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      line-height: 1.7;
-      overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 10%, rgba(255, 196, 217, 0.4) 0%, transparent 40%),
-        radial-gradient(circle at 85% 30%, rgba(184, 230, 200, 0.3) 0%, transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(255, 209, 169, 0.3) 0%, transparent 50%),
-        radial-gradient(circle at 5% 80%, rgba(216, 196, 255, 0.3) 0%, transparent 40%);
-      background-attachment: fixed;
-    }
-
-    /* ----- ТОНКАЯ ШАПКА ----- */
-    header {
-      padding: 5px 40px;
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(252, 249, 245, 0.9);
-      backdrop-filter: blur(15px);
-      position: sticky; top: 0; z-index: 1000;
-      border-bottom: 1px solid rgba(0,0,0,0.05);
-      background-image: repeating-linear-gradient(90deg, var(--text-main) 0, var(--text-main) 8px, transparent 8px, transparent 16px);
-      background-size: 16px 3px;
-      background-repeat: repeat-x;
-      background-position: bottom;
-      flex-wrap: wrap; gap: 15px;
-      min-height: 60px;
-    }
-
-    .header-logo { display: flex; align-items: center; gap: 15px; cursor: pointer; padding: 5px 0; }
-    
-    .main-logo { 
-      height: 100px; 
-      width: auto;        
-      max-width: 100%;    
-      object-fit: contain; 
-      display: block; 
-    }
-    .logo-text-fallback {
-      font-family: var(--font-heading); font-size: 2.5rem; color: var(--text-main); display: none;
-    }
-
-    nav { display: flex; gap: 20px; align-items: center; }
-    .nav-btn {
-      background: transparent; border: none; color: var(--text-muted);
-      font-family: var(--font-meta); font-size: 1.15rem; font-weight: 600;
-      letter-spacing: 0.5px; cursor: pointer; padding: 5px 0; position: relative;
-      transition: color 0.3s;
-    }
-    .nav-btn:hover { color: var(--accent-coral); }
-    .nav-btn.active { color: var(--text-main); }
-    .nav-btn::after {
-      content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 3px; 
-      background: var(--accent-coral); transition: width 0.3s;
-    }
-    .nav-btn.active::after { width: 100%; }
-
-    /* Иконка корзины в шапке */
-    .cart-icon-btn {
-      background: var(--text-main); color: #fff; border: none; padding: 10px 20px;
-      border-radius: 30px; font-family: var(--font-meta); font-size: 1rem; font-weight: 600;
-      cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.3s;
-    }
-    .cart-icon-btn:hover { background: var(--accent-coral); }
-    .cart-count {
-      background: var(--accent-coral); color: #fff; border-radius: 50%;
-      width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; font-weight: 700;
-    }
-
-    /* ----- ВКЛАДКИ ----- */
-    .tab-section { 
-      display: none; padding: 60px 30px; max-width: 1200px; margin: 0 auto; 
-      position: relative; z-index: 1;
-    }
-    .tab-section.active { display: block; animation: slideUp 0.6s ease-out; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-
-    .section-title {
-      font-family: var(--font-heading); font-size: 4rem; letter-spacing: 1px;
-      text-align: center; margin-bottom: 5px; color: var(--text-main);
-    }
-    .section-sub {
-      font-family: var(--font-meta); font-size: 1rem; text-align: center;
-      color: var(--accent-coral); margin-bottom: 50px; letter-spacing: 2px; text-transform: uppercase;
-    }
-
-    /* ----- ГЛАВНАЯ (HERO) ----- */
-    .hero {
-      position: relative; border-radius: 30px; padding: 100px 40px;
-      text-align: center; margin-bottom: 80px;
-      background: #fff;
-      border: 1px solid rgba(0,0,0,0.05);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.03);
-      overflow: hidden;
-    }
-    .hero::before {
-      content: ''; position: absolute; bottom: -100px; left: 50%; transform: translateX(-50%);
-      width: 600px; height: 600px; background: radial-gradient(circle, var(--pastel-orange) 0%, transparent 70%);
-      border-radius: 50%; z-index: 0; opacity: 0.8;
-      animation: pulseSun 4s infinite alternate;
-    }
-    @keyframes pulseSun { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.05); } }
-    
-    .hero-content { position: relative; z-index: 1; }
-    .hero h1 {
-      font-family: var(--font-heading); font-size: 7.5rem; line-height: 1;
-      margin-bottom: 0px; color: var(--text-main); text-transform: uppercase; letter-spacing: 2px;
-      text-shadow: 2px 2px 0px #fff;
-    }
-    .hero .slogan {
-      font-family: var(--font-meta); font-size: 1.2rem; color: var(--accent-coral);
-      letter-spacing: 6px; margin-bottom: 30px; text-transform: uppercase; font-weight: 700;
-    }
-    .hero-meta {
-      display: inline-flex; align-items: center; gap: 20px; margin-bottom: 30px;
-      background: var(--text-main); color: #fff; padding: 12px 35px;
-      border-radius: 50px; font-family: var(--font-meta); font-size: 1.1rem;
-      letter-spacing: 1px; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    }
-    .hero-meta span.dot { color: var(--pastel-pink); }
-    .hero p.desc {
-      max-width: 650px; margin: 0 auto; color: var(--text-muted); font-size: 1.1rem;
-      font-weight: 400;
-    }
-
-    /* ----- ИНФО-БЛОК (АДРЕС И ДЕТАЛИ) ----- */
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 80px; }
-    .info-card { 
-      background: #fff; padding: 35px; border-radius: 20px; border: 1px solid rgba(0,0,0,0.05);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.03); border-top: 5px solid var(--accent-coral);
-    }
-    .info-card:nth-child(2) { border-top-color: var(--accent-teal); }
-    .info-card h3 { font-family: var(--font-heading); font-size: 2rem; letter-spacing: 0.5px; margin-bottom: 15px; }
-    .info-card p, .info-card li { color: var(--text-muted); font-size: 1rem; margin-bottom: 10px; }
-    .info-card ul { list-style: none; }
-    .info-card li::before { content: '📍'; margin-right: 10px; }
-
-    /* ----- РАСПИСАНИЕ (ТАЙМЛАЙН) ----- */
-    .schedule-section { margin-top: 80px; }
-    .timeline {
-      position: relative; max-width: 800px; margin: 0 auto;
-    }
-    .timeline::before {
-      content: ''; position: absolute; top: 0; left: 40px; height: 100%;
-      width: 3px; background: linear-gradient(to bottom, var(--pastel-pink), var(--pastel-lavender), var(--accent-coral));
-      border-radius: 3px;
-    }
-    .timeline-item {
-      position: relative; margin-bottom: 30px; padding-left: 90px;
-    }
-    .timeline-dot {
-      position: absolute; left: 31px; top: 5px; width: 20px; height: 20px;
-      background: #fff; border: 5px solid var(--accent-coral);
-      border-radius: 50%; z-index: 2; transition: transform 0.3s;
-    }
-    .timeline-item:hover .timeline-dot { transform: scale(1.3); }
-    .timeline-card {
-      background: #fff; padding: 20px 30px; border-radius: 16px;
-      border: 1px solid rgba(0,0,0,0.05);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.02);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .timeline-card:hover { transform: translateX(10px); box-shadow: 0 15px 30px rgba(0,0,0,0.06); }
-    .timeline-time { font-family: var(--font-meta); color: var(--accent-coral); font-size: 1rem; font-weight: 700; margin-bottom: 5px; }
-    .timeline-title { font-family: var(--font-heading); font-size: 1.8rem; letter-spacing: 0.5px; }
-    .timeline-desc { color: var(--text-muted); font-size: 0.95rem; }
-    
-    .timeline-item.highlight .timeline-card { background: var(--pastel-yellow); border-color: var(--pastel-orange); }
-    .timeline-item.highlight .timeline-dot { background: var(--accent-coral); border-color: var(--pastel-yellow); }
-
-    /* ----- FAQ ----- */
-    .faq-section { max-width: 800px; margin: 100px auto 0; }
-    .faq-item {
-      background: #fff; border: 1px solid rgba(0,0,0,0.05); border-radius: 16px;
-      margin-bottom: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.02);
-      transition: box-shadow 0.3s;
-    }
-    .faq-item:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-    .faq-question {
-      padding: 20px 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 0.5px;
-      user-select: none;
-    }
-    .faq-question span { transition: transform 0.3s; color: var(--accent-coral); font-family: var(--font-body); font-size: 1.8rem; font-weight: 300; }
-    .faq-item.active .faq-question span { transform: rotate(45deg); }
-    .faq-answer {
-      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease;
-      padding: 0 25px; color: var(--text-muted);
-    }
-    .faq-item.active .faq-answer { max-height: 300px; padding: 0 25px 20px 25px; }
-
-    /* ----- КАРТА ----- */
-    .map-container {
-      max-width: 1000px; margin: 0 auto 60px;
-      border-radius: 20px; overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
-      background: #fff; padding: 15px;
-    }
-    
-    .map-container img { 
-      width: 100%; 
-      display: block; 
-      border-radius: 12px; 
-      height: auto;
-    }
-
-    /* ----- КАРТОЧКИ ТРАСС ----- */
-    .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-    .track-card { 
-      background: #fff; padding: 35px; border-radius: 20px; 
-      border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 10px 25px rgba(0,0,0,0.03);
-      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-    }
-    .track-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: var(--pastel-lavender); }
-    .track-card h3 { font-family: var(--font-heading); font-size: 2.2rem; letter-spacing: 0.5px; margin-bottom: 10px; color: var(--text-main); }
-    .track-card p { color: var(--text-muted); margin-bottom: 25px; font-size: 0.95rem; }
-    .track-meta {
-      display: flex; justify-content: space-between; border-top: 1px dashed rgba(0,0,0,0.1);
-      padding-top: 15px; font-family: var(--font-meta); color: var(--accent-coral); 
-      font-size: 1rem; font-weight: 700; letter-spacing: 1px;
-    }
-
-    .final-race {
-      grid-column: 1 / -1;
-      background: var(--text-main); color: #fff;
-      padding: 60px; text-align: center; border-radius: 24px; margin-top: 40px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-    }
-    .final-race h3 { font-family: var(--font-heading); font-size: 2.5rem; letter-spacing: 1px; margin-bottom: 20px; color: var(--pastel-yellow); }
-    .final-race p { color: #ccc; max-width: 850px; margin: 0 auto 30px; font-size: 1.05rem; }
-    .final-race .track-meta { justify-content: center; gap: 50px; border-top: none; color: var(--pastel-pink); }
-
-    /* ----- МЕРЧ ----- */
-    .merch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 25px; }
-    .merch-card {
-      background: #fff; padding: 25px; border-radius: 20px; text-align: center;
-      border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 10px 25px rgba(0,0,0,0.03);
-      display: flex; flex-direction: column; transition: transform 0.2s;
-    }
-    .merch-card:hover { transform: translateY(-5px); }
-    .merch-img {
-      height: 220px; background: var(--bg-base); border-radius: 16px; margin-bottom: 20px;
-      display: flex; align-items: center; justify-content: center; position: relative;
-    }
-    .merch-img svg { width: 100px; height: 100px; position: absolute; stroke: var(--text-main); opacity: 0.8; }
-    
-    .merch-img .question-mark {
-      position: relative; z-index: 2;
-      font-family: var(--font-heading); font-size: 55px; 
-      color: var(--pastel-yellow); 
-      -webkit-text-stroke: 2px var(--text-main);
-      text-shadow: 0 0 5px rgba(0,0,0,0.2);
-      font-weight: 800; line-height: 1; top: 2px;
-    }
-
-    .merch-card h3 { font-family: var(--font-heading); font-size: 1.6rem; letter-spacing: 0.5px; margin-bottom: 5px; }
-    .merch-price { font-family: var(--font-meta); font-size: 1.3rem; color: var(--accent-coral); margin: 5px 0 20px; font-weight: 700; }
-    .btn-buy {
-      background: var(--text-main); color: #fff; border: none;
-      padding: 15px; font-family: var(--font-meta); font-size: 1rem; font-weight: 600;
-      letter-spacing: 1px; cursor: pointer; border-radius: 12px; transition: background 0.3s;
-      margin-top: auto;
-    }
-    .btn-buy:hover { background: var(--accent-coral); }
-
-    /* ----- БИЛЕТЫ ----- */
-    .ticket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 80px; }
-    .ticket-card {
-      background: #fff; padding: 40px; border-radius: 24px; text-align: center;
-      border: 2px solid rgba(0,0,0,0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-      transition: transform 0.3s, border-color 0.3s;
-      display: flex; flex-direction: column;
-    }
-    .ticket-card:hover { transform: translateY(-8px); border-color: var(--pastel-pink); }
-    .ticket-card h3 { font-family: var(--font-heading); font-size: 2.2rem; margin-bottom: 10px; }
-    .ticket-price { font-family: var(--font-heading); font-size: 3rem; color: var(--accent-coral); margin-bottom: 20px; }
-    .ticket-price span { font-size: 1.2rem; color: var(--text-muted); font-family: var(--font-body); }
-    .ticket-features { list-style: none; margin-bottom: 30px; text-align: left; flex-grow: 1; }
-    .ticket-features li { color: var(--text-muted); margin-bottom: 10px; font-size: 0.95rem; }
-    .ticket-features li::before { content: '✓'; color: var(--accent-teal); margin-right: 10px; font-weight: bold; }
-    .btn-ticket {
-      background: transparent; color: var(--text-main); border: 2px solid var(--text-main);
-      padding: 15px; font-family: var(--font-meta); font-size: 1rem; font-weight: 700;
-      cursor: pointer; border-radius: 12px; transition: all 0.3s; width: 100%;
-    }
-    .btn-ticket:hover { background: var(--text-main); color: #fff; }
-
-    /* ----- РЕГИСТРАЦИЯ ----- */
-    .form-container { max-width: 600px; margin: 0 auto; background: #fff; padding: 50px; border-radius: 24px; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 20px 40px rgba(0,0,0,0.03); }
-    .form-group { margin-bottom: 25px; }
-    .form-group label { display: block; font-family: var(--font-meta); font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; color: var(--text-main); }
-    .form-group input {
-      width: 100%; padding: 18px; background: var(--bg-base); border: 1px solid rgba(0,0,0,0.1); border-radius: 12px;
-      font-family: var(--font-body); font-size: 1rem; transition: border-color 0.3s;
-    }
-    .form-group input:focus { outline: none; border-color: var(--accent-coral); }
-    .btn-submit {
-      width: 100%; background: var(--accent-coral); color: #fff; border: none; 
-      padding: 20px; font-family: var(--font-meta); font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
-      cursor: pointer; border-radius: 12px; transition: background 0.3s;
-    }
-    .btn-submit:hover { background: var(--text-main); }
-    
-    .success-msg {
-      display: none; text-align: center; padding: 40px; 
-      background: var(--pastel-mint); color: #1B5E20;
-      border-radius: 16px; margin-top: 20px; border: 1px solid rgba(27, 94, 32, 0.2);
-      font-size: 1.05rem; line-height: 1.7;
-    }
-    .success-msg strong { display: block; font-family: var(--font-heading); font-size: 2rem; letter-spacing: 0.5px; margin-bottom: 10px; }
-
-    /* МОДАЛЬНОЕ ОКНО КОРЗИНЫ */
-    .modal-overlay {
-      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(26, 24, 22, 0.6); backdrop-filter: blur(5px); z-index: 10000; justify-content: center; align-items: center;
-    }
-    .modal-overlay.active { display: flex; }
-    .modal-content {
-      background: #fff; padding: 40px; border-radius: 24px; border: 1px solid rgba(0,0,0,0.05);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.2); text-align: center; max-width: 500px; width: 90%;
-      max-height: 80vh; overflow-y: auto; position: relative;
-    }
-    .modal-content h3 { font-family: var(--font-heading); font-size: 2.5rem; letter-spacing: 1px; margin-bottom: 20px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #ddd; padding: 10px 0; text-align: left; }
-    .cart-item span { font-family: var(--font-meta); }
-    .cart-total { display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 1.8rem; margin-top: 20px; color: var(--accent-coral); }
-    .cart-actions { display: flex; gap: 15px; margin-top: 30px; }
-    .cart-actions button {
-      flex: 1; padding: 15px; border-radius: 12px; font-family: var(--font-meta); font-weight: 600;
-      cursor: pointer; border: none; transition: background 0.3s;
-    }
-    .btn-checkout { background: var(--accent-coral); color: #fff; }
-    .btn-checkout:hover { background: var(--text-main); }
-    .btn-close { background: #eee; color: var(--text-main); }
-    .btn-close:hover { background: #ddd; }
-
-    /* ПРАЗДНИЧНОЕ ОКНО (ФЕЙЕРВЕРК) */
-    .celebrate-modal {
-      background: var(--text-main); color: #fff; border: 2px solid var(--pastel-yellow);
-      box-shadow: 0 0 50px rgba(255, 245, 184, 0.5);
-      text-align: center; padding: 60px 40px;
-    }
-    .celebrate-modal h2 {
-      font-family: var(--font-heading); font-size: 3.5rem; color: var(--pastel-yellow);
-      margin-bottom: 20px; letter-spacing: 2px; text-shadow: 0 0 20px rgba(255, 245, 184, 0.8);
-    }
-    .celebrate-modal p { color: #ddd; font-size: 1.2rem; margin-bottom: 30px; }
-    .celebrate-modal button {
-      background: var(--pastel-yellow); color: var(--text-main); font-weight: 700;
-      padding: 15px 40px; border-radius: 30px; font-size: 1.1rem; font-family: var(--font-meta);
-      cursor: pointer; border: none; transition: transform 0.2s;
-    }
-    .celebrate-modal button:hover { transform: scale(1.05); }
-
-    /* КОНФЕТТИ */
-    .confetti {
-      position: absolute; width: 10px; height: 10px; background: #f00;
-      opacity: 0; pointer-events: none;
-      animation: fall 3s linear forwards;
-    }
-    @keyframes fall {
-      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
-    }
-
-    /* ИГРА */
-    #offline-game {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: var(--bg-base); z-index: 9999;
-      display: none; flex-direction: column; justify-content: center; align-items: center;
-    }
-    #offline-game.active { display: flex; }
-    .game-wrap { 
-      width: 90%; max-width: 800px; height: 350px; border: 2px solid rgba(0,0,0,0.1);
-      border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-    }
-    canvas { display: block; width: 100%; height: 100%; }
-    .game-text { font-family: var(--font-heading); font-size: 4rem; letter-spacing: 1px; margin-bottom: 5px; }
-    .game-sub { font-family: var(--font-meta); font-size: 1rem; color: var(--text-muted); margin-bottom: 30px; letter-spacing: 2px; text-transform: uppercase; }
-
-    @media (max-width: 900px) {
-      header { flex-direction: column; padding: 10px; min-height: auto; }
-      nav { flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 10px; }
-      .hero h1 { font-size: 4.5rem; }
-      .hero { padding: 60px 20px; border-radius: 20px; }
-      .section-title { font-size: 3rem; }
-      .timeline::before { left: 20px; }
-      .timeline-dot { left: 11px; }
-      .timeline-item { padding-left: 50px; }
-      .form-container { padding: 30px 20px; }
-      .main-logo { height: 80px; }
-    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{background:var(--warm-sand);color:var(--ink);font-family:var(--font-body);line-height:1.65;overflow-x:hidden}
+    button,input{font:inherit}
+    button{ -webkit-tap-highlight-color:transparent }
+    header{position:sticky;top:0;z-index:1000;min-height:84px;padding:8px clamp(18px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(243,235,221,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    header:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:5px;background:repeating-linear-gradient(90deg,var(--asphalt-black) 0 22px,transparent 22px 30px)}
+    .header-logo{display:flex;align-items:center;gap:12px;cursor:pointer;min-width:0}
+    .main-logo{height:64px;width:auto;max-width:210px;object-fit:contain;display:block}
+    .logo-text-fallback{font-family:var(--font-display);font-size:2rem;letter-spacing:1px;display:none}
+    nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.1vw,30px);flex-wrap:wrap}
+    .nav-btn{background:transparent;border:0;color:var(--muted);font-family:var(--font-body);font-size:.76rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;padding:12px 0;position:relative;transition:color .2s}
+    .nav-btn:hover,.nav-btn.active{color:var(--ink)}
+    .nav-btn:after{content:'';position:absolute;bottom:4px;left:0;width:0;height:3px;background:var(--sunset-orange);transition:width .25s}
+    .nav-btn.active:after{width:100%}
+    .cart-icon-btn{display:flex;align-items:center;gap:10px;padding:11px 17px;background:var(--asphalt-black);color:#fff;border:0;border-radius:3px;font-family:var(--font-body);font-size:.75rem;font-weight:800;letter-spacing:1px;cursor:pointer;transition:background .2s,transform .2s}
+    .cart-icon-btn:hover{background:var(--festival-pink);color:var(--ink);transform:translateY(-2px)}
+    .cart-count{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--desert-yellow);color:var(--ink);font-size:.72rem;font-weight:800}
+    .tab-section{display:none;max-width:1440px;margin:0 auto;padding:clamp(34px,5vw,76px) clamp(18px,4vw,64px);position:relative}
+    .tab-section.active{display:block;animation:slideUp .45s ease-out}
+    @keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .section-title{font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,7vw,6.5rem);line-height:.98;letter-spacing:-1px;text-align:center;text-transform:uppercase;margin-bottom:12px}
+    .section-sub{font-family:var(--font-body);font-size:.75rem;font-weight:800;letter-spacing:3px;text-align:center;color:#8A5B24;margin-bottom:48px;text-transform:uppercase}
+    .hero{position:relative;isolation:isolate;overflow:hidden;min-height:560px;margin:0 0 68px;padding:clamp(54px,8vw,112px) 28px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--asphalt-black);color:var(--paper);border-radius:4px;box-shadow:var(--shadow)}
+    .hero:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(37,39,42,.96),rgba(37,39,42,.72) 55%,rgba(37,39,42,.32)),radial-gradient(ellipse at 80% 75%,rgba(244,163,64,.55),transparent 42%),linear-gradient(135deg,#3b3330,#17191b)}
+    .hero:after{content:'MOTOR / SPEED / SOUND';position:absolute;z-index:-1;right:-20px;bottom:16px;font-family:var(--font-display);font-size:clamp(2rem,7vw,6rem);white-space:nowrap;color:rgba(243,235,221,.07);letter-spacing:3px;transform:rotate(-8deg)}
+    .hero-content{max-width:1000px;position:relative;z-index:1}
+    .hero h1{font-family:var(--font-display);font-size:clamp(4.5rem,13vw,11rem);line-height:.86;letter-spacing:-2px;text-transform:uppercase;color:var(--warm-sand);text-shadow:5px 5px 0 rgba(244,163,64,.8);margin-bottom:20px}
+    .hero .slogan{font-family:var(--font-display);font-size:clamp(1.7rem,4vw,3.2rem);font-style:italic;line-height:1;color:var(--desert-yellow);letter-spacing:1px;text-transform:uppercase;margin-bottom:30px}
+    .hero-meta{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin-bottom:28px;padding:11px 18px;background:var(--sunset-orange);color:var(--ink);font-size:.76rem;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;border-left:5px solid var(--desert-yellow)}
+    .hero-meta .dot{color:var(--asphalt-black)}
+    .hero p.desc{max-width:720px;margin:0 auto;color:rgba(251,247,240,.86);font-size:clamp(.94rem,1.5vw,1.08rem);font-weight:500}
+    .info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:82px}
+    .info-card{background:var(--paper);padding:clamp(24px,3vw,38px);border:1px solid var(--line);border-top:7px solid var(--sunset-orange);box-shadow:0 8px 25px rgba(37,39,42,.045)}
+    .info-card:nth-child(2){border-top-color:var(--dusty-mint)}
+    .info-card h3{font-family:var(--font-display);font-size:2rem;font-weight:400;line-height:1.1;text-transform:uppercase;margin-bottom:18px}
+    .info-card p,.info-card li{color:var(--muted);font-size:.91rem;margin-bottom:10px;overflow-wrap:anywhere}
+    .info-card strong{color:var(--ink)}.info-card ul{list-style:none}.info-card li{padding-left:20px;position:relative}.info-card li:before{content:'—';position:absolute;left:0;color:var(--sunset-orange);font-weight:900}
+    .schedule-section{margin-top:72px}.timeline{position:relative;max-width:850px;margin:0 auto}.timeline:before{content:'';position:absolute;top:0;bottom:0;left:37px;width:3px;background:linear-gradient(var(--sunset-orange),var(--festival-pink),var(--dusty-mint))}
+    .timeline-item{position:relative;margin-bottom:20px;padding-left:86px}.timeline-dot{position:absolute;left:27px;top:24px;width:23px;height:23px;border:5px solid var(--sunset-orange);background:var(--warm-sand);border-radius:50%;z-index:2;transition:transform .2s}.timeline-item:hover .timeline-dot{transform:scale(1.25)}
+    .timeline-card{background:var(--paper);padding:22px 28px;border:1px solid var(--line);border-left:5px solid var(--sunset-orange);transition:transform .2s,box-shadow .2s}.timeline-card:hover{transform:translateX(6px);box-shadow:var(--shadow)}
+    .timeline-time{font-size:.72rem;font-weight:800;letter-spacing:2px;color:#98601f;margin-bottom:7px}.timeline-title{font-family:var(--font-display);font-size:1.8rem;line-height:1.1;text-transform:uppercase}.timeline-desc{color:var(--muted);font-size:.9rem;margin-top:5px}
+    .timeline-item.highlight .timeline-card{background:var(--desert-yellow);border-color:var(--sunset-orange)}.timeline-item.highlight .timeline-dot{background:var(--festival-pink);border-color:var(--asphalt-black)}
+    .faq-section{max-width:900px;margin:100px auto 0}.faq-item{background:var(--paper);border:1px solid var(--line);margin-bottom:12px;overflow:hidden;transition:box-shadow .2s}.faq-item:hover{box-shadow:0 8px 22px rgba(37,39,42,.07)}
+    .faq-question{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;font-family:var(--font-display);font-size:1.35rem;line-height:1.2;text-transform:uppercase;user-select:none}.faq-question span{flex:none;color:#A45F22;font-family:var(--font-body);font-size:1.7rem;font-weight:700;transition:transform .25s}.faq-item.active .faq-question span{transform:rotate(45deg)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 24px;color:var(--muted);font-size:.92rem}.faq-item.active .faq-answer{max-height:300px;padding:0 24px 22px}
+    .map-container{max-width:1120px;margin:0 auto 70px;padding:10px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:4px}.map-container img{width:100%;display:block;height:auto;border-radius:2px}
+    .tracks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.track-card{position:relative;min-height:225px;padding:28px;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--sunset-orange);transition:transform .25s,box-shadow .25s}.track-card:nth-child(2){border-top-color:var(--dusty-mint)}.track-card:nth-child(3){border-top-color:var(--festival-pink)}.track-card:nth-child(4){border-top-color:var(--desert-yellow)}.track-card:nth-child(5){border-top-color:var(--asphalt-black)}.track-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .track-card h3{font-family:var(--font-display);font-size:2.2rem;font-weight:400;line-height:1.05;text-transform:uppercase;margin-bottom:12px}.track-card p{color:var(--muted);font-size:.9rem;margin-bottom:24px}.track-meta{display:flex;justify-content:space-between;gap:12px;padding-top:13px;border-top:1px dashed var(--line);font-size:.72rem;font-weight:800;letter-spacing:1.5px;color:#925d25}
+    .final-race{grid-column:1/-1;background:var(--asphalt-black);color:var(--paper);padding:clamp(32px,5vw,62px);text-align:center;margin-top:22px;border-bottom:9px solid var(--festival-pink)}.final-race h3{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4rem);font-weight:400;color:var(--desert-yellow);text-transform:uppercase;margin-bottom:16px}.final-race p{max-width:850px;margin:0 auto 26px;color:rgba(251,247,240,.8);font-size:.98rem}.final-race .track-meta{justify-content:center;gap:40px;border-top:1px solid rgba(255,255,255,.2);color:var(--sunset-orange);padding-top:18px}
+    .merch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.merch-card{background:var(--paper);padding:16px;border:1px solid var(--line);display:flex;flex-direction:column;text-align:left;transition:transform .2s,box-shadow .2s}.merch-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .merch-img{height:230px;background:linear-gradient(145deg,#e7d8c3,var(--warm-sand));margin-bottom:18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.merch-img:before{content:'M';position:absolute;font-family:var(--font-display);font-size:190px;line-height:1;color:rgba(37,39,42,.07);transform:rotate(-12deg)}.merch-img svg{width:105px;height:105px;position:absolute;stroke:var(--asphalt-black);opacity:.85;z-index:1}.merch-img .question-mark{position:relative;z-index:2;font-family:var(--font-display);font-size:58px;color:var(--desert-yellow);-webkit-text-stroke:2px var(--asphalt-black);line-height:1}
+    .merch-card h3{font-family:var(--font-display);font-size:1.55rem;font-weight:400;text-transform:uppercase;line-height:1.1}.merch-price{font-size:1rem;font-weight:800;color:#995c20;margin:8px 0 18px}.btn-buy{margin-top:auto;background:var(--asphalt-black);color:white;border:0;padding:14px 16px;font-size:.73rem;font-weight:800;letter-spacing:1.8px;cursor:pointer;transition:background .2s,color .2s}.btn-buy:hover{background:var(--sunset-orange);color:var(--ink)}
+    .ticket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1000px;margin:0 auto 80px}.ticket-card{background:var(--paper);padding:clamp(28px,4vw,44px);border:1px solid var(--line);border-top:8px solid var(--dusty-mint);display:flex;flex-direction:column;text-align:left;transition:transform .25s,box-shadow .25s}.ticket-card:nth-child(2){border-top-color:var(--festival-pink)}.ticket-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.ticket-card h3{font-family:var(--font-display);font-size:2.2rem;font-weight:400;text-transform:uppercase}.ticket-price{font-family:var(--font-display);font-size:3.7rem;line-height:1.1;color:#995c20;margin:10px 0 22px}.ticket-price span{font-family:var(--font-body);font-size:.85rem;color:var(--muted);font-weight:700}.ticket-features{list-style:none;margin-bottom:30px;text-align:left;flex-grow:1}.ticket-features li{color:var(--muted);font-size:.9rem;margin-bottom:11px}.ticket-features li:before{content:'✓';color:#527d75;margin-right:10px;font-weight:900}.btn-ticket{width:100%;padding:16px;background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:.75rem;font-weight:800;letter-spacing:1.8px;cursor:pointer;transition:all .2s}.btn-ticket:hover{background:var(--ink);color:var(--paper)}
+    .form-container{max-width:650px;margin:0 auto;background:var(--paper);padding:clamp(26px,5vw,52px);border:1px solid var(--line);border-top:8px solid var(--sunset-orange);box-shadow:var(--shadow)}.form-group{margin-bottom:24px}.form-group label{display:block;font-size:.72rem;font-weight:800;letter-spacing:1.8px;margin-bottom:9px;text-transform:uppercase}.form-group input{width:100%;padding:16px 17px;background:var(--warm-sand);border:1px solid var(--line);border-radius:0;font-family:var(--font-body);font-size:.95rem;transition:border-color .2s}.form-group input:focus{outline:none;border-color:var(--sunset-orange);box-shadow:0 0 0 3px rgba(244,163,64,.15)}.btn-submit{width:100%;background:var(--sunset-orange);color:var(--ink);border:0;padding:18px;font-size:.78rem;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}.btn-submit:hover{background:var(--desert-yellow);transform:translateY(-2px)}
+    .success-msg{display:none;text-align:center;padding:36px;background:var(--dusty-mint);color:var(--asphalt-black);margin-top:20px;border:1px solid var(--line);font-size:1rem}.success-msg strong{display:block;font-family:var(--font-display);font-size:2rem;margin-bottom:10px}
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(22,23,24,.76);backdrop-filter:blur(5px);z-index:10000;justify-content:center;align-items:center;padding:18px}.modal-overlay.active{display:flex}.modal-content{background:var(--paper);padding:clamp(26px,5vw,42px);border:1px solid var(--line);border-top:8px solid var(--sunset-orange);box-shadow:0 30px 70px rgba(0,0,0,.3);text-align:center;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;position:relative}.modal-content h3{font-family:var(--font-display);font-size:2.7rem;font-weight:400;text-transform:uppercase;margin-bottom:20px}.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding:12px 0;text-align:left}.cart-item span{font-weight:800}.cart-total{display:flex;justify-content:space-between;font-family:var(--font-display);font-size:1.8rem;margin-top:20px;color:#995c20}.cart-actions{display:flex;gap:12px;margin-top:28px}.cart-actions button{flex:1;padding:14px 10px;font-size:.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:0;transition:filter .2s}.btn-checkout{background:var(--sunset-orange);color:var(--ink)}.btn-close{background:#e5ded2;color:var(--ink)}.cart-actions button:hover{filter:brightness(.94)}
+    .celebrate-modal{background:var(--asphalt-black);color:var(--paper);border:2px solid var(--desert-yellow);box-shadow:0 0 55px rgba(244,214,94,.22);padding:clamp(32px,6vw,60px)}.celebrate-modal h2{font-family:var(--font-display);font-size:clamp(2.5rem,7vw,4rem);font-weight:400;color:var(--desert-yellow);line-height:1;margin-bottom:20px}.celebrate-modal p{color:#e5ded2;font-size:1.05rem;margin-bottom:22px}.celebrate-modal button{background:var(--desert-yellow);color:var(--ink);font-weight:800;padding:14px 34px;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;border:0;cursor:pointer;transition:transform .2s}.celebrate-modal button:hover{transform:translateY(-2px)}
+    .confetti{position:absolute;width:10px;height:10px;background:#f00;opacity:0;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{0%{transform:translateY(-100px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+    #offline-game{position:fixed;inset:0;width:100%;height:100%;background:var(--warm-sand);z-index:9999;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px}#offline-game.active{display:flex}.game-wrap{width:90%;max-width:800px;height:350px;border:2px solid var(--asphalt-black);overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}canvas{display:block;width:100%;height:100%}.game-text{font-family:var(--font-display);font-size:clamp(2.8rem,8vw,4.5rem);line-height:1;margin-bottom:8px}.game-sub{font-size:.75rem;font-weight:800;color:var(--muted);margin-bottom:28px;letter-spacing:2px;text-transform:uppercase;text-align:center}
+    @media(max-width:900px){header{flex-direction:column;padding:10px 16px 14px;gap:6px}.main-logo{height:48px}nav{justify-content:center;gap:12px}.nav-btn{font-size:.68rem}.cart-icon-btn{padding:9px 13px}.hero{min-height:480px}.info-grid{grid-template-columns:1fr}.tracks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.merch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{font-size:clamp(2.8rem,8vw,4.5rem)}}
+    @media(max-width:600px){.tab-section{padding:32px 16px 52px}.hero{padding:64px 18px;min-height:430px;margin-bottom:48px}.hero h1{font-size:clamp(3.8rem,17vw,6rem)}.hero-meta{gap:8px;font-size:.65rem;letter-spacing:1px}.section-sub{margin-bottom:32px}.timeline:before{left:13px}.timeline-item{padding-left:42px}.timeline-dot{left:3px;width:21px;height:21px}.timeline-card{padding:18px}.timeline-title{font-size:1.5rem}.faq-question{font-size:1.12rem;padding:17px}.faq-answer{font-size:.87rem}.faq-item.active .faq-answer{padding:0 17px 18px}.tracks-grid{grid-template-columns:1fr}.track-card{min-height:0}.final-race{padding:32px 20px}.final-race .track-meta{gap:18px;flex-wrap:wrap}.merch-grid{grid-template-columns:1fr 1fr;gap:10px}.merch-card{padding:10px}.merch-img{height:155px}.merch-img svg{width:76px;height:76px}.merch-img:before{font-size:140px}.merch-card h3{font-size:1.2rem}.ticket-grid{grid-template-columns:1fr}.cart-actions{flex-direction:column}.game-wrap{height:260px}}
+    @media(max-width:380px){nav{gap:9px}.nav-btn{font-size:.61rem;letter-spacing:.8px}.merch-grid{grid-template-columns:1fr}.merch-img{height:190px}}
   </style>
 </head>
 <body>
@@ -433,17 +89,17 @@
   <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
   <div id="modal" class="modal-overlay">
     <div class="modal-content" id="cart-content">
-      <h3>Ваша корзина</h3>
+      <h3>Your Cart</h3>
       <div id="cart-items-list" style="margin-bottom: 20px;">
         <!-- Товары будут появляться здесь -->
       </div>
       <div class="cart-total">
-        <span>Итого:</span>
+        <span>Total:</span>
         <span id="cart-total-price">$0</span>
       </div>
       <div class="cart-actions">
-        <button class="btn-checkout" onclick="checkout()">Оформить заказ</button>
-        <button class="btn-close" onclick="closeModal()">Закрыть</button>
+        <button class="btn-checkout" onclick="checkout()">Checkout</button>
+        <button class="btn-close" onclick="closeModal()">Close</button>
       </div>
     </div>
   </div>
@@ -451,21 +107,21 @@
   <!-- ПРАЗДНИЧНОЕ ОКНО -->
   <div id="celebrate-modal" class="modal-overlay">
     <div class="modal-content celebrate-modal" id="celebrate-content">
-      <h2>ПОЗДРАВЛЯЕМ!</h2>
-      <p>Вы стали участником фестиваля MOTORCHELLA 2027!</p>
-      <p style="font-size: 1rem; color: #aaa;">При въезде вам выдадут именные билеты и браслеты. Ждите письмо на почту. До встречи в пустыне!</p>
-      <button onclick="closeCelebrate()">Отлично!</button>
+      <h2>YOU'RE IN!</h2>
+      <p>You are now part of MOTORCHELLA 2027!</p>
+      <p style="font-size: 1rem; color: #aaa;">Your personalized ticket and wristband will be waiting at the entrance. Check your inbox for confirmation. See you in the desert!</p>
+      <button onclick="closeCelebrate()">LET'S GO!</button>
     </div>
   </div>
 
   <!-- ИГРА -->
   <div id="offline-game">
     <div class="game-text">MOTORCHELLA</div>
-    <div class="game-sub">Нет интернета. Нажми ПРОБЕЛ или ТАПНИ</div>
+    <div class="game-sub">No internet. Press SPACE or TAP to play</div>
     <div class="game-wrap">
       <canvas id="gameCanvas"></canvas>
     </div>
-    <button class="btn-submit" style="max-width:250px; margin-top:30px;" onclick="location.reload()">Вернуться на сайт</button>
+    <button class="btn-submit" style="max-width:250px; margin-top:30px;" onclick="location.reload()">Back to the website</button>
   </div>
 
   <!-- ШАПКА -->
@@ -476,10 +132,10 @@
     </div>
     
     <nav>
-      <button class="nav-btn active" onclick="showTab('info')">Фестиваль</button>
-      <button class="nav-btn" onclick="showTab('races')">Трассы</button>
-      <button class="nav-btn" onclick="showTab('merch')">Мерч</button>
-      <button class="nav-btn" onclick="showTab('tickets')">Билеты</button>
+      <button class="nav-btn active" onclick="showTab('info')">Festival</button>
+      <button class="nav-btn" onclick="showTab('races')">Tracks</button>
+      <button class="nav-btn" onclick="showTab('merch')">Merch</button>
+      <button class="nav-btn" onclick="showTab('tickets')">Tickets</button>
       
       <!-- Иконка корзины -->
       <button class="cart-icon-btn" onclick="openModal()">
@@ -494,14 +150,14 @@
     <div class="hero">
       <div class="hero-content">
         <h1>MOTORCHELLA</h1>
-        <div class="slogan">Музыка моторов</div>
+        <div class="slogan">The Sound of Engines</div>
         <div class="hero-meta">
-          <span>16 — 18 МАЯ 2027</span>
+          <span>MAY 16 — 18, 2027</span>
           <span class="dot">•</span>
-          <span>ПУСТЫНЯ МОХАВЕ</span>
+          <span>TORILLA DESERT · CENTRAL RUSSIA</span>
         </div>
         <p class="desc">
-          Два дня полного погружения в автомобильную культуру. Закат над пустыней, рев двигателей, дым от покрышек и музыка до утра. Место, где встречаются пилоты, механики и все, кто живёт машинами.
+          Two days immersed in automotive culture. Desert sunsets, roaring engines, tire smoke, and music until sunrise. A meeting place for drivers, mechanics, and everyone who lives for cars.
         </p>
       </div>
     </div>
@@ -509,85 +165,85 @@
     <!-- ИНФО О МЕСТЕ -->
     <div class="info-grid">
       <div class="info-card">
-        <h3>📍 Место проведения</h3>
-        <p><strong>Пустыня Мохаве, Калифорния</strong></p>
+        <h3>📍 Event Location</h3>
+        <p><strong>Torilla Desert, Central Russia</strong></p>
         <ul>
-          <li>Адрес: Motorchella Valley, Route 66, Mile 42, CA 92301</li>
-          <li>Координаты: 34.9856° N, 116.1234° W</li>
-          <li>Трансфер: Бесплатные шаттлы от Лос-Анджелеса (Union Station) каждые 30 минут.</li>
+          <li>Address: Motorchella Valley, Torilla Desert, Central Russia</li>
+          <li>Coordinates: 54.533° N, 37.617° E</li>
+          <li>Transport: Free shuttles from Moscow every 30 minutes.</li>
         </ul>
       </div>
       <div class="info-card">
-        <h3>🎟️ Что вас ждет</h3>
+        <h3>🎟️ What to Expect</h3>
         <ul>
-          <li>5 легендарных трасс фестиваля</li>
-          <li>Финальный заезд</li>
-          <li>Живые выступления диджеев</li>
-          <li>Зона кемпинга и автодомов</li>
-          <li>Торжественное прощание на закате</li>
+          <li>5 legendary festival tracks</li>
+          <li>The Final Drive</li>
+          <li>Live DJ performances</li>
+          <li>Camping and RV area</li>
+          <li>A sunset farewell celebration</li>
         </ul>
       </div>
     </div>
 
     <div class="schedule-section">
-      <h2 class="section-title">Расписание</h2>
-      <p class="section-sub">Каждый момент имеет значение</p>
+      <h2 class="section-title">Schedule</h2>
+      <p class="section-sub">Every Moment Counts</p>
       
       <div class="timeline">
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <div class="timeline-time">16 МАЯ · 10:00</div>
-            <div class="timeline-title">Открытие фестиваля</div>
-            <div class="timeline-desc">Приветствие, регистрация, welcome-зона</div>
+            <div class="timeline-time">MAY 16 · 10:00</div>
+            <div class="timeline-title">Festival Opening</div>
+            <div class="timeline-desc">Welcome, check-in, and welcome area</div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <div class="timeline-time">16 МАЯ · 12:00</div>
+            <div class="timeline-time">MAY 16 · 12:00</div>
             <div class="timeline-title">Grand Prix Stage</div>
-            <div class="timeline-desc">Квалификация и первые заезды</div>
+            <div class="timeline-desc">Qualifying and first races</div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <div class="timeline-time">16 МАЯ · 15:00</div>
+            <div class="timeline-time">MAY 16 · 15:00</div>
             <div class="timeline-title">Drift Arena</div>
-            <div class="timeline-desc">Парные заезды, оценка стиля</div>
+            <div class="timeline-desc">Head-to-head battles and style judging</div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <div class="timeline-time">16 МАЯ · 20:00</div>
-            <div class="timeline-title">Вечерний сет</div>
-            <div class="timeline-desc">DJ-сет, закат, лаунж-зона</div>
+            <div class="timeline-time">MAY 16 · 20:00</div>
+            <div class="timeline-title">Evening Set</div>
+            <div class="timeline-desc">DJ set, sunset, and lounge area</div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <div class="timeline-time">17 МАЯ · 10:00</div>
+            <div class="timeline-time">MAY 17 · 10:00</div>
             <div class="timeline-title">Rally Stage & Drag Strip</div>
-            <div class="timeline-desc">Заезды по бездорожью и на 402 метра</div>
+            <div class="timeline-desc">Off-road racing and 402-meter drag runs</div>
           </div>
         </div>
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <div class="timeline-time">18 МАЯ · 19:30</div>
-            <div class="timeline-title">Салют</div>
-            <div class="timeline-desc">Фейерверк на закате</div>
+            <div class="timeline-time">MAY 18 · 19:30</div>
+            <div class="timeline-title">Fireworks</div>
+            <div class="timeline-desc">Fireworks at sunset</div>
           </div>
         </div>
         <div class="timeline-item highlight">
           <div class="timeline-dot"></div>
           <div class="timeline-card">
-            <div class="timeline-time">18 МАЯ · 20:30</div>
-            <div class="timeline-title">Финальный заезд</div>
-            <div class="timeline-desc">Колоннада, прощание, все едут домой</div>
+            <div class="timeline-time">MAY 18 · 20:30</div>
+            <div class="timeline-title">The Final Drive</div>
+            <div class="timeline-desc">A farewell convoy before everyone heads home</div>
           </div>
         </div>
       </div>
@@ -595,74 +251,74 @@
 
     <!-- РАСШИРЕННЫЙ FAQ -->
     <div class="faq-section">
-      <h2 class="section-title" style="font-size: 3rem; margin-bottom: 40px;">Вопросы и ответы</h2>
+      <h2 class="section-title" style="font-size: 3rem; margin-bottom: 40px;">FAQ</h2>
       
       <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">Можно ли приехать на своей машине? <span>+</span></div>
-        <div class="faq-answer">Да, конечно! Фестиваль создан для автолюбителей. При входе вам выдадут браслет и именной билет участника. Для зрителей без авто предусмотрены бесплатные шаттлы.</div>
+        <div class="faq-question">Can I bring my own car? <span>+</span></div>
+        <div class="faq-answer">Absolutely! The festival is made for car lovers. You will receive a wristband and personalized attendee ticket at the entrance. Free shuttles are available for visitors without a car.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">Где можно припарковаться? <span>+</span></div>
-        <div class="faq-answer">На территории есть огромная зона парковки (Parking). Она охраняется круглосуточно. Если вы едете с автодомом или палаткой, для вас предусмотрена отдельная кемпинг-зона.</div>
+        <div class="faq-question">Where can I park? <span>+</span></div>
+        <div class="faq-answer">There is a large, 24-hour guarded parking area on site. A separate camping area is available for RVs and tents.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">Что взять с собой? <span>+</span></div>
-        <div class="faq-answer">Солнцезащитный крем, головной убор и хорошее настроение. Ночью в пустыне прохладно, поэтому легкая куртка не помешает. Палатки и автодома приветствуются.</div>
+        <div class="faq-question">What should I bring? <span>+</span></div>
+        <div class="faq-answer">Bring sunscreen, a hat, and a good mood. Desert nights can get chilly, so a light jacket is recommended. Tents and RVs are welcome.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">Будет ли еда и вода на территории? <span>+</span></div>
-        <div class="faq-answer">На фестивале работает большой фудкорт с локальными ресторанами, барбекю и вегетарианскими опциями. Питьевая вода доступна бесплатно в специальных зонах.</div>
+        <div class="faq-question">Will food and water be available? <span>+</span></div>
+        <div class="faq-answer">A large food court will feature local restaurants, barbecue, and vegetarian options. Free drinking water will be available at designated stations.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">Можно ли с детьми? <span>+</span></div>
-        <div class="faq-answer">Да, фестиваль семейный. Для детей до 12 лет вход бесплатный. На территории есть тихая зона, фудкорт с детским меню и аниматоры в дневное время.</div>
+        <div class="faq-question">Can I bring children? <span>+</span></div>
+        <div class="faq-answer">Yes, the festival is family-friendly. Children under 12 enter free. There will be a quiet area, a food court with a kids’ menu, and daytime activities for children.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">Как добраться до пустыни Мохаве? <span>+</span></div>
-        <div class="faq-answer">Бесплатные шаттлы отправляются от Лос-Анджелеса (Union Station) каждые 30 минут с 9:00 до 22:00. Если вы на своей машине, введите в навигатор координаты: 34.9856° N, 116.1234° W.</div>
+        <div class="faq-question">How do I get to the Torilla Desert? <span>+</span></div>
+        <div class="faq-answer">Free shuttles depart from Moscow every 30 minutes, from 9:00 AM to 10:00 PM. If you are driving, enter these coordinates in your navigation app: 54.533° N, 37.617° E.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">Можно ли привезти свой мангал? <span>+</span></div>
-        <div class="faq-answer">Да, но только в специально отведенной кемпинг-зоне. На территории фестивальной площади открытый огонь запрещен по правилам безопасности.</div>
+        <div class="faq-question">Can I bring my own barbecue grill? <span>+</span></div>
+        <div class="faq-answer">Yes, but only in the designated camping area. Open flames are prohibited in the main festival area for safety reasons.</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">Что будет в последний день? <span>+</span></div>
-        <div class="faq-answer">18 мая в 19:30 прогремит грандиозный салют. А в 20:30 стартует Финальный заезд — колоннада, где участники гонок и обычные зрители едут вместе, чтобы отпраздновать единство автокультуры. После этого все отправляются по домам.</div>
+        <div class="faq-question">What happens on the final day? <span>+</span></div>
+        <div class="faq-answer">On May 18 at 7:30 PM, a spectacular fireworks display will light up the desert sky. At 8:30 PM, the Final Drive begins: racers and spectators join one celebratory convoy to honor car culture. After the drive, everyone heads home.</div>
       </div>
     </div>
   </div>
 
   <!-- ВКЛАДКА 2: ТРАССЫ И КАРТА -->
   <div id="tab-races" class="tab-section">
-    <h2 class="section-title">Карта фестиваля</h2>
-    <p class="section-sub">Ориентируйтесь на месте</p>
+    <h2 class="section-title">Festival Map</h2>
+    <p class="section-sub">Find Your Way Around</p>
 
     <div class="map-container">
-      <img src="map.jpg" alt="Карта фестиваля" onerror="this.src='https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2000&auto=format&fit=crop'; this.style.height='400px'; this.style.objectFit='cover';">
+      <img src="map.jpg" alt="Festival Map" onerror="this.src='https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2000&auto=format&fit=crop'; this.style.height='400px'; this.style.objectFit='cover';">
     </div>
 
-    <h2 class="section-title" style="margin-top: 60px;">5 Трасс</h2>
-    <p class="section-sub">Выбери свою стихию</p>
+    <h2 class="section-title" style="margin-top: 60px;">5 Tracks</h2>
+    <p class="section-sub">Choose Your Element</p>
 
     <div class="tracks-grid">
-      <div class="track-card"><h3>Grand Prix</h3><p>Классическое кольцо с техничными поворотами и длинными прямыми.</p><div class="track-meta"><span>6.4 KM</span><span>PRO</span></div></div>
-      <div class="track-card"><h3>Rally Stage</h3><p>Грязь, камни и трамплины. Здесь решает контроль, а не мощность.</p><div class="track-meta"><span>7.0 KM</span><span>HARDCORE</span></div></div>
-      <div class="track-card"><h3>Drift Arena</h3><p>Оценка по углу, стилю и дыму. Рай для королей бокового скольжения.</p><div class="track-meta"><span>2.1 KM</span><span>STYLE</span></div></div>
-      <div class="track-card"><h3>Drag Strip</h3><p>402 метра чистой скорости. Миллисекунды решают всё.</p><div class="track-meta"><span>0.4 KM</span><span>SPEED</span></div></div>
-      <div class="track-card"><h3>Playground</h3><p>Гимкана и фигурное вождение в сердце фестиваля.</p><div class="track-meta"><span>3.1 KM</span><span>STREET</span></div></div>
+      <div class="track-card"><h3>Grand Prix</h3><p>A classic circuit with technical corners and long straights.</p><div class="track-meta"><span>6.4 KM</span><span>PRO</span></div></div>
+      <div class="track-card"><h3>Rally Stage</h3><p>Mud, rocks, and jumps. Control matters more than horsepower.</p><div class="track-meta"><span>7.0 KM</span><span>HARDCORE</span></div></div>
+      <div class="track-card"><h3>Drift Arena</h3><p>Judged on angle, style, and smoke. A paradise for the kings of sideways action.</p><div class="track-meta"><span>2.1 KM</span><span>STYLE</span></div></div>
+      <div class="track-card"><h3>Drag Strip</h3><p>402 meters of pure speed. Every millisecond counts.</p><div class="track-meta"><span>0.4 KM</span><span>SPEED</span></div></div>
+      <div class="track-card"><h3>Playground</h3><p>Gymkhana and precision driving in the heart of the festival.</p><div class="track-meta"><span>3.1 KM</span><span>STREET</span></div></div>
 
       <div class="final-race">
-        <h3>Финальный заезд</h3>
-        <p>18 мая в 20:30 все выезжают на трассу. Сначала — участники гонок, за ними — торжественная колоннада обычных посетителей. Они едут вперемешку. Это последняя поездка, после которой каждый просто едет домой.</p>
-        <div class="track-meta"><span>18 МАЯ · 20:30</span><span>ALL TRACKS</span></div>
+        <h3>The Final Drive</h3>
+        <p>On May 18 at 8:30 PM, everyone takes to the track. Racers lead the way, followed by a celebratory convoy of festival visitors. They drive together in one final ride before heading home.</p>
+        <div class="track-meta"><span>MAY 18 · 20:30</span><span>ALL TRACKS</span></div>
       </div>
     </div>
   </div>
 
   <!-- ВКЛАДКА 3: МЕРЧ -->
   <div id="tab-merch" class="tab-section">
-    <h2 class="section-title">Мерч</h2>
-    <p class="section-sub">Ограниченная коллекция</p>
+    <h2 class="section-title">Merch</h2>
+    <p class="section-sub">Limited Edition Collection</p>
 
     <div class="merch-grid">
       <div class="merch-card">
@@ -670,93 +326,93 @@
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.47a1 1 0 00.99.84H6v10a2 2 0 002 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.47a2 2 0 00-1.34-2.23z"/></svg>
           <div class="question-mark">?</div>
         </div>
-        <h3>Футболка M-Sunset</h3>
+        <h3>M-Sunset T-Shirt</h3>
         <p class="merch-price">$45</p>
-        <button class="btn-buy" onclick="addToCart('Футболка M-Sunset', 45)">КУПИТЬ</button>
+        <button class="btn-buy" onclick="addToCart('M-Sunset T-Shirt', 45)">ADD TO CART</button>
       </div>
       <div class="merch-card">
         <div class="merch-img">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 15v-3a8 8 0 0116 0v3"/><path d="M4 15h16v2H4z"/><path d="M12 9v6"/></svg>
           <div class="question-mark">?</div>
         </div>
-        <h3>Кепка M-Logo</h3>
+        <h3>M-Logo Cap</h3>
         <p class="merch-price">$30</p>
-        <button class="btn-buy" onclick="addToCart('Кепка M-Logo', 30)">КУПИТЬ</button>
+        <button class="btn-buy" onclick="addToCart('M-Logo Cap', 30)">ADD TO CART</button>
       </div>
       <div class="merch-card">
         <div class="merch-img">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 7h-4V4a2 2 0 00-2-2H10a2 2 0 00-2 2v3H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M12 2v20"/><path d="M8 7v10"/><path d="M16 7v10"/></svg>
           <div class="question-mark">?</div>
         </div>
-        <h3>Куртка Racer</h3>
+        <h3>Racer Jacket</h3>
         <p class="merch-price">$120</p>
-        <button class="btn-buy" onclick="addToCart('Куртка Racer', 120)">КУПИТЬ</button>
+        <button class="btn-buy" onclick="addToCart('Racer Jacket', 120)">ADD TO CART</button>
       </div>
       <div class="merch-card">
         <div class="merch-img">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
           <div class="question-mark">?</div>
         </div>
-        <h3>Секретный бокс</h3>
+        <h3>Mystery Box</h3>
         <p class="merch-price">$80</p>
-        <button class="btn-buy" onclick="addToCart('Секретный бокс', 80)">КУПИТЬ</button>
+        <button class="btn-buy" onclick="addToCart('Mystery Box', 80)">ADD TO CART</button>
       </div>
     </div>
-    <p style="text-align: center; margin-top: 40px; font-family: var(--font-meta); font-size: 0.9rem; color: var(--text-muted); letter-spacing: 1px;">КАЖДЫЙ ГОД — РАЗНЫЙ И ОЧЕНЬ ЛИМИТИРОВАННЫЙ</p>
+    <p style="text-align: center; margin-top: 40px; font-family: var(--font-meta); font-size: 0.9rem; color: var(--text-muted); letter-spacing: 1px;">A NEW, ULTRA-LIMITED COLLECTION EVERY YEAR</p>
   </div>
 
   <!-- ВКЛАДКА 4: БИЛЕТЫ -->
   <div id="tab-tickets" class="tab-section">
-    <h2 class="section-title">Билеты</h2>
-    <p class="section-sub">Выбери свой формат</p>
+    <h2 class="section-title">Tickets</h2>
+    <p class="section-sub">Choose Your Pass</p>
 
     <div class="ticket-grid">
       <div class="ticket-card">
-        <h3>1 ДЕНЬ</h3>
-        <div class="ticket-price">$75 <span>/ день</span></div>
+        <h3>1 DAY</h3>
+        <div class="ticket-price">$75 <span>/ day</span></div>
         <ul class="ticket-features">
-          <li>Доступ на все трассы</li>
-          <li>Фестивальная площадь</li>
-          <li>Живые выступления</li>
-          <li>Фудкорт и лаунж-зоны</li>
+          <li>Access to all tracks</li>
+          <li>Festival grounds</li>
+          <li>Live performances</li>
+          <li>Food court and lounge areas</li>
         </ul>
-        <button class="btn-ticket" onclick="addToCart('Билет на 1 день', 75)">КУПИТЬ</button>
+        <button class="btn-ticket" onclick="addToCart('1-Day Pass', 75)">ADD TO CART</button>
       </div>
       <div class="ticket-card" style="border-color: var(--accent-coral);">
-        <h3>3 ДНЯ <span style="font-size: 1rem; color: var(--accent-coral);">(ВЫГОДНО)</span></h3>
-        <div class="ticket-price">$150 <span>/ 3 дня</span></div>
+        <h3>3 DAYS <span style="font-size: 1rem; color: var(--accent-coral);">(BEST VALUE)</span></h3>
+        <div class="ticket-price">$150 <span>/ 3 days</span></div>
         <ul class="ticket-features">
-          <li>Доступ на все трассы</li>
-          <li>Фестивальная площадь</li>
-          <li>Живые выступления</li>
-          <li>Зона кемпинга</li>
-          <li>Финальный заезд и салют</li>
+          <li>Access to all tracks</li>
+          <li>Festival grounds</li>
+          <li>Live performances</li>
+          <li>Camping area</li>
+          <li>Final Drive and fireworks</li>
         </ul>
-        <button class="btn-ticket" onclick="addToCart('Билет на 3 дня', 150)">КУПИТЬ</button>
+        <button class="btn-ticket" onclick="addToCart('3-Day Pass', 150)">ADD TO CART</button>
       </div>
     </div>
   </div>
 
   <!-- ВКЛАДКА 5: ОФОРМЛЕНИЕ -->
   <div id="tab-register" class="tab-section">
-    <h2 class="section-title">Оформление</h2>
-    <p class="section-sub">Заверши покупку</p>
+    <h2 class="section-title">Checkout</h2>
+    <p class="section-sub">Complete Your Purchase</p>
 
     <div class="form-container">
-      <form id="regForm" action="https://formspree.io/f/ВАШ_ID_ЗДЕСЬ" method="POST">
+      <form id="regForm" action="https://formspree.io/f/YOUR_ID_HERE" method="POST">
         <div class="form-group">
-          <label>Ваше имя</label>
-          <input type="text" name="name" placeholder="Иван Иванов" required>
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="Alex Morgan" required>
         </div>
         <div class="form-group">
           <label>Email</label>
-          <input type="email" name="email" placeholder="your@email.com" required>
+          <input type="email" name="email" placeholder="you@example.com" required>
         </div>
         <div class="form-group">
-          <label>Ваш автомобиль</label>
+          <label>Your Car</label>
           <input type="text" name="car" placeholder="BMW E30, Nissan Silvia...">
         </div>
-        <button type="submit" class="btn-submit">ЗАВЕРШИТЬ ОФОРМЛЕНИЕ</button>
+        <button type="submit" class="btn-submit">COMPLETE PURCHASE</button>
       </form>
     </div>
   </div>
@@ -786,7 +442,7 @@
       var totalItems = 0;
 
       if (cart.length === 0) {
-        list.innerHTML = '<p style="text-align:center; color: #999;">Корзина пуста</p>';
+        list.innerHTML = '<p style="text-align:center; color: #999;">Your cart is empty</p>';
       } else {
         cart.forEach(function(item, index) {
           var itemTotal = item.price * item.quantity;
@@ -820,7 +476,7 @@
 
     function checkout() {
       if (cart.length === 0) {
-        alert('Ваша корзина пуста. Добавьте товары или билеты.');
+        alert('Your cart is empty. Add merchandise or tickets first.');
         return;
       }
       closeModal();
@@ -845,7 +501,7 @@
 
     // ---- КОНФЕТТИ (ФЕЙЕРВЕРК) ----
     function createConfetti() {
-      var colors = ['#FF5E5B', '#FFD1A9', '#FFF5B8', '#B8E6C8', '#D8C4FF'];
+      var colors = ['#F4A340', '#F4D65E', '#E77C8D', '#83A6A0', '#F3EBDD'];
       var modal = document.getElementById('celebrate-content');
       
       for (var i = 0; i < 50; i++) {
@@ -899,10 +555,10 @@
       // Показываем праздничное окно
       showCelebrate();
 
-      if (!this.action.includes('ВАШ_ID_ЗДЕСЬ')) {
+      if (!this.action.includes('YOUR_ID_HERE')) {
         var formData = new FormData(this);
         fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
-        .catch(function() { console.log('Фоновая отправка не удалась'); });
+        .catch(function() { console.log('Background form submission failed'); });
       }
     });
 
@@ -927,14 +583,14 @@
     }
 
     function drawCar() {
-      ctx.fillStyle = 'rgba(0,0,0,0.1)';
+      ctx.fillStyle = 'rgba(37,39,42,0.12)';
       ctx.beginPath();
       ctx.ellipse(car.x + car.w/2, car.y + car.h + 10, car.w/2.2, 8, 0, 0, Math.PI*2);
       ctx.fill();
 
       var grad = ctx.createLinearGradient(car.x, car.y, car.x, car.y + car.h);
-      grad.addColorStop(0, '#FF5E5B');
-      grad.addColorStop(1, '#1A1816');
+      grad.addColorStop(0, '#F4A340');
+      grad.addColorStop(1, '#25272A');
       
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -948,7 +604,7 @@
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = '#1A1816';
+      ctx.fillStyle = '#25272A';
       ctx.fillRect(car.x + car.w - 25, car.y - 10, 15, 15);
       ctx.fillRect(car.x + car.w - 30, car.y - 5, 5, 12);
 
@@ -961,7 +617,7 @@
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = '#FFF5B8';
+      ctx.fillStyle = '#F4D65E';
       ctx.beginPath();
       ctx.arc(car.x + 15, car.y + 15, 6, 0, Math.PI*2);
       ctx.fill();
@@ -969,7 +625,7 @@
       ctx.arc(car.x + 15, car.y + 25, 6, 0, Math.PI*2);
       ctx.fill();
 
-      ctx.fillStyle = '#1A1816';
+      ctx.fillStyle = '#25272A';
       ctx.beginPath();
       ctx.arc(car.x + 25, car.y + car.h, 14, 0, Math.PI*2);
       ctx.fill();
@@ -977,7 +633,7 @@
       ctx.arc(car.x + car.w - 25, car.y + car.h, 14, 0, Math.PI*2);
       ctx.fill();
 
-      ctx.fillStyle = '#FCF9F5';
+      ctx.fillStyle = '#F3EBDD';
       ctx.beginPath();
       ctx.arc(car.x + 25, car.y + car.h, 6, 0, Math.PI*2);
       ctx.fill();
@@ -1007,12 +663,12 @@
       if (!gameActive) return;
       
       var bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-      bgGrad.addColorStop(0, '#FCF9F5');
-      bgGrad.addColorStop(1, '#FFD1A9');
+      bgGrad.addColorStop(0, '#F3EBDD');
+      bgGrad.addColorStop(1, '#F4A340');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      ctx.strokeStyle = '#FF5E5B';
+      ctx.strokeStyle = '#E77C8D';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(0, canvas.height - 30); ctx.lineTo(canvas.width, canvas.height - 30); ctx.stroke();
 
@@ -1047,7 +703,7 @@
 
         if (car.x < o.x + o.w && car.x + car.w > o.x && car.y < o.y + o.h && car.y + car.h > o.y) {
           gameActive = false;
-          alert('Игра окончена! Счёт: ' + Math.floor(score));
+          alert('Game Over! Score: ' + Math.floor(score));
           reset();
           return;
         }
@@ -1061,8 +717,8 @@
       drawCar();
 
       score += 0.1;
-      ctx.fillStyle = '#FF5E5B';
-      ctx.font = '700 20px "Space Grotesk", monospace';
+      ctx.fillStyle = '#25272A';
+      ctx.font = '800 20px Manrope, sans-serif';
       ctx.fillText('SCORE: ' + Math.floor(score), canvas.width - 160, 40);
 
       animId = requestAnimationFrame(loop);
